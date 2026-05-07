@@ -9,11 +9,6 @@ services:
              uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
     ports:
       - "8000:8000"
-    environment:
-      - BRASILIO_TOKEN=${BRASILIO_TOKEN:-}
-    env_file:
-      - path: .env
-        required: false
 
   frontend:
     image: node:20-alpine
