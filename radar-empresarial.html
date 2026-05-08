@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0D0F14" />
+<title>Radar Empresarial — Inteligência de Prospecção</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0F14;
+    --bg-2:#0A0C11;
+    --card:#161920;
+    --card-2:#1B1F28;
+    --line:#23283340;
+    --line-strong:#2A3140;
+    --txt:#E6E8EE;
+    --txt-dim:#9AA3B2;
+    --txt-mute:#5C6473;
+    --gold:#F59E0B;
+    --gold-soft:#F59E0B22;
+    --gold-strong:#FBBF24;
+    --green:#22C55E;
+    --yellow:#EAB308;
+    --red:#EF4444;
+    --blue:#3B82F6;
+    --shadow: 0 10px 40px -10px #00000099;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.45;min-height:100%}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #F59E0B0F, transparent 60%),
+      radial-gradient(800px 500px at -10% 30%, #3B82F60D, transparent 70%),
+      var(--bg);
+  }
+  ::selection{background:var(--gold);color:#0a0a0a}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,select{font-family:inherit;color:inherit}
+
+  /* HEADER */
+  header.top{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    background:#0D0F14CC;
+    border-bottom:1px solid var(--line-strong);
+  }
+  .top-inner{
+    max-width:1320px;margin:0 auto;padding:14px 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .logo{
+    width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(135deg,#F59E0B,#B45309);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 6px 20px -6px #F59E0B80, inset 0 1px 0 #ffffff30;
+    flex-shrink:0;
+  }
+  .logo svg{width:22px;height:22px;color:#1a1206}
+  .brand-text{display:flex;flex-direction:column;line-height:1.05;min-width:0}
+  .brand-name{font-family:'Fraunces',serif;font-weight:900;font-size:18px;letter-spacing:-0.01em}
+  .brand-sub{font-size:11px;color:var(--txt-mute);letter-spacing:0.12em;text-transform:uppercase;font-weight:600}
+  .top-actions{display:flex;gap:8px;align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 14px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line-strong);
+    font-size:13px;font-weight:600;color:var(--txt);
+    transition:all .2s ease;
+  }
+  .pill:hover{border-color:var(--gold);color:var(--gold)}
+  .pill.primary{
+    background:linear-gradient(135deg,#F59E0B,#D97706);
+    color:#1a1206;border-color:transparent;
+    box-shadow: 0 6px 18px -8px #F59E0B99;
+  }
+  .pill.primary:hover{filter:brightness(1.08)}
+  .pill .badge{
+    background:#1a1206;color:#F59E0B;font-weight:700;
+    padding:1px 7px;border-radius:999px;font-size:11px;min-width:18px;text-align:center
+  }
+  .pill.primary .badge{background:#1a1206;color:#FBBF24}
+
+  /* HERO + FILTROS */
+  main{max-width:1320px;margin:0 auto;padding:22px 18px 80px}
+  .hero{
+    margin:8px 0 18px;
+    padding:24px 26px;
+    border:1px solid var(--line-strong);
+    border-radius:18px;
+    background:linear-gradient(180deg,#161920 0%, #11141A 100%);
+    position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:-1px;
+    background:radial-gradient(600px 200px at 90% -50%, #F59E0B22, transparent 60%);
+    pointer-events:none;
+  }
+  .hero h1{
+    margin:0;font-family:'Fraunces',serif;
+    font-weight:900;font-size:clamp(26px,4.4vw,40px);
+    letter-spacing:-0.025em;line-height:1.05;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:700}
+  .hero p.lead{
+    margin:8px 0 0;color:var(--txt-dim);font-size:14px;max-width:680px
+  }
+
+  .filters{
+    margin-top:18px;
+    display:grid;gap:10px;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+  @media (max-width:900px){ .filters{grid-template-columns:1fr 1fr} }
+  @media (max-width:520px){ .filters{grid-template-columns:1fr} }
+
+  .field{
+    position:relative;
+    background:#0E1117;
+    border:1px solid var(--line-strong);
+    border-radius:12px;
+    padding:10px 12px 10px 40px;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .field:focus-within{border-color:var(--gold);background:#10131A}
+  .field label{
+    display:block;font-size:10px;font-weight:700;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--txt-mute);margin-bottom:2px
+  }
+  .field input, .field select{
+    width:100%;background:transparent;border:0;outline:0;
+    font-size:14px;color:var(--txt);padding:0;font-weight:500;
+  }
+  .field select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:18px}
+  .field .ic{
+    position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    width:20px;height:20px;color:var(--txt-mute)
+  }
+  .field .chev{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    width:14px;height:14px;color:var(--txt-mute);pointer-events:none
+  }
+  .field select option{background:#11141A;color:var(--txt)}
+
+  .toolbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:18px 2px 12px;flex-wrap:wrap;
+  }
+  .results-count{font-size:13px;color:var(--txt-dim)}
+  .results-count strong{color:var(--gold);font-weight:700}
+  .sort-group{display:flex;gap:6px;align-items:center}
+  .sort-btn{
+    padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;
+    background:var(--card);border:1px solid var(--line-strong);color:var(--txt-dim);
+    transition:all .15s ease;
+  }
+  .sort-btn:hover{color:var(--txt)}
+  .sort-btn.active{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+
+  /* GRID + CARDS */
+  .grid{
+    display:grid;gap:14px;
+    grid-template-columns:repeat(auto-fill, minmax(330px,1fr));
+  }
+  @media (max-width:520px){ .grid{grid-template-columns:1fr} }
+
+  .card{
+    position:relative;
+    background:linear-gradient(180deg,#161920 0%, #13161D 100%);
+    border:1px solid var(--line-strong);
+    border-radius:16px;
+    padding:18px 18px 16px;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s;
+    will-change:transform;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    border-color:#3a3f4d;
+    box-shadow: var(--shadow), 0 0 0 1px #F59E0B20;
+  }
+  .card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+  .card h3{
+    margin:0;font-family:'Fraunces',serif;font-weight:700;font-size:18px;letter-spacing:-0.01em;
+    line-height:1.2;
+  }
+  .razao{font-size:12px;color:var(--txt-mute);margin-top:2px;font-weight:500}
+  .sector-tag{
+    flex-shrink:0;font-size:10.5px;font-weight:700;letter-spacing:0.06em;
+    padding:4px 9px;border-radius:6px;text-transform:uppercase;
+    background:#F59E0B14;color:var(--gold-strong);border:1px solid #F59E0B33;
+  }
+
+  .data-row{
+    display:flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    color:var(--txt);padding:6px 0;border-bottom:1px dashed #2A314033;
+  }
+  .data-row:last-of-type{border-bottom:0}
+  .data-row .lbl{
+    font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;
+    color:var(--txt-mute);letter-spacing:0.1em;text-transform:uppercase;width:74px;flex-shrink:0
+  }
+  .data-row .val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .copy-btn{
+    flex-shrink:0;width:26px;height:26px;border-radius:6px;
+    background:#1F2530;border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--txt-mute);transition:all .15s ease;
+  }
+  .copy-btn:hover{background:var(--gold);color:#1a1206;border-color:transparent}
+  .copy-btn.copied{background:var(--green);color:#06120a;border-color:transparent}
+  .copy-btn svg{width:13px;height:13px}
+
+  .meta-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px;
+    padding-top:12px;border-top:1px solid #23283340;
+  }
+  .meta-cell .meta-lbl{font-size:10px;color:var(--txt-mute);font-weight:700;letter-spacing:0.1em;text-transform:uppercase}
+  .meta-cell .meta-val{font-size:13px;color:var(--txt);font-weight:600;margin-top:2px;font-family:'JetBrains Mono',monospace}
+
+  .fit-wrap{margin-top:10px}
+  .fit-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+  .fit-label{font-size:10.5px;font-weight:700;letter-spacing:0.12em;color:var(--txt-mute);text-transform:uppercase}
+  .fit-score{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px}
+  .fit-bar{
+    height:7px;border-radius:999px;background:#1F2530;overflow:hidden;
+    border:1px solid #2A314050;
+  }
+  .fit-fill{
+    height:100%;border-radius:999px;
+    background:linear-gradient(90deg,#22C55E,#10B981);
+    transition:width .8s cubic-bezier(.2,.8,.2,1);
+  }
+  .fit-fill.med{background:linear-gradient(90deg,#EAB308,#F59E0B)}
+  .fit-fill.low{background:linear-gradient(90deg,#EF4444,#B91C1C)}
+
+  .card-actions{display:flex;gap:8px;margin-top:14px}
+  .btn{
+    flex:1;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:600;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    transition:all .15s ease;border:1px solid transparent;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,#F59E0B,#D97706);color:#1a1206;
+    box-shadow: 0 4px 14px -6px #F59E0B80;
+  }
+  .btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  .btn-primary.added{background:linear-gradient(135deg,#22C55E,#16A34A);color:#06120a}
+  .btn-secondary{
+    background:transparent;border-color:var(--line-strong);color:var(--txt);
+  }
+  .btn-secondary:hover{border-color:var(--gold);color:var(--gold)}
+  .btn svg{width:14px;height:14px}
+
+  /* EMPTY STATE */
+  .empty{
+    grid-column:1/-1;
+    text-align:center;padding:60px 20px;
+    color:var(--txt-mute);
+  }
+  .empty svg{width:54px;height:54px;color:#2A3140;margin-bottom:14px}
+  .empty h4{font-family:'Fraunces',serif;font-size:22px;color:var(--txt-dim);margin:0 0 6px}
+  .empty p{margin:0;font-size:14px}
+
+  /* DRAWER */
+  .drawer-backdrop{
+    position:fixed;inset:0;background:#000000B5;z-index:99;opacity:0;pointer-events:none;
+    transition:opacity .25s ease;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)
+  }
+  .drawer-backdrop.open{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:min(440px,100%);
+    background:#11141A;border-left:1px solid var(--line-strong);
+    z-index:100;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+    display:flex;flex-direction:column;
+    box-shadow:-20px 0 60px -20px #000000CC;
+  }
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{
+    padding:20px 22px 16px;border-bottom:1px solid var(--line-strong);
+    display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  }
+  .drawer-head h2{margin:0;font-family:'Fraunces',serif;font-size:22px;font-weight:800;letter-spacing:-0.02em}
+  .drawer-head .razao{margin-top:3px}
+  .drawer-close{
+    flex-shrink:0;width:36px;height:36px;border-radius:8px;
+    background:var(--card);border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;color:var(--txt-dim);
+    transition:all .2s
+  }
+  .drawer-close:hover{color:var(--txt);border-color:var(--gold)}
+  .drawer-close svg{width:18px;height:18px}
+  .drawer-body{flex:1;overflow-y:auto;padding:18px 22px 30px}
+
+  .section-title{
+    font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--gold);margin:18px 0 10px;display:flex;align-items:center;gap:8px;
+  }
+  .section-title:first-child{margin-top:0}
+  .section-title::before{content:"";width:14px;height:1px;background:var(--gold)}
+
+  .pain-card{
+    background:linear-gradient(180deg,#161920,#13161D);
+    border:1px solid var(--line-strong);
+    border-radius:12px;padding:14px 16px;margin-bottom:10px;
+  }
+  .pain-card .num{
+    display:inline-flex;width:22px;height:22px;border-radius:6px;
+    background:#F59E0B14;color:var(--gold);font-weight:700;font-size:12px;
+    align-items:center;justify-content:center;margin-right:8px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .pain-title{font-weight:700;font-size:14px;display:flex;align-items:center}
+  .pain-desc{margin:6px 0 0 30px;color:var(--txt-dim);font-size:13px;line-height:1.5}
+
+  .trigger-box{
+    background:#F59E0B0F;border:1px solid #F59E0B33;border-radius:12px;
+    padding:14px 16px;margin-bottom:8px;position:relative;
+  }
+  .trigger-box::before{
+    content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;
+    background:var(--gold);border-radius:0 3px 3px 0;
+  }
+  .trigger-box p{margin:0;font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--gold-strong);line-height:1.45;font-weight:500;padding-left:8px}
+
+  .product-card{
+    background:linear-gradient(135deg,#161920,#1B1F28);
+    border:1px solid var(--line-strong);border-radius:12px;padding:14px 16px;
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  .product-icon{
+    flex-shrink:0;width:38px;height:38px;border-radius:9px;
+    background:linear-gradient(135deg,#F59E0B,#B45309);
+    display:flex;align-items:center;justify-content:center;color:#1a1206
+  }
+  .product-icon svg{width:20px;height:20px}
+  .product-name{font-weight:700;font-size:14px;margin:0}
+  .product-sub{margin:3px 0 0;font-size:12px;color:var(--txt-dim);line-height:1.45}
+
+  .drawer-actions{
+    padding:14px 22px;border-top:1px solid var(--line-strong);
+    display:flex;gap:8px;background:#0E1117;
+  }
+
+  /* PROSPECT MODAL */
+  .modal-backdrop{
+    position:fixed;inset:0;background:#000000C0;z-index:200;opacity:0;pointer-events:none;
+    transition:opacity .2s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;padding:18px
+  }
+  .modal-backdrop.open{opacity:1;pointer-events:auto}
+  .modal{
+    width:min(620px,100%);max-height:85vh;display:flex;flex-direction:column;
+    background:#11141A;border:1px solid var(--line-strong);border-radius:18px;
+    transform:translateY(20px) scale(.98);transition:transform .25s cubic-bezier(.2,.8,.2,1);
+    overflow:hidden;box-shadow:0 30px 80px -20px #000;
+  }
+  .modal-backdrop.open .modal{transform:translateY(0) scale(1)}
+  .modal-head{
+    padding:20px 22px;border-bottom:1px solid var(--line-strong);
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .modal-head h2{margin:0;font-family:'Fraunces',serif;font-size:22px;font-weight:800}
+  .modal-body{flex:1;overflow-y:auto;padding:6px 0}
+  .prospect-row{
+    display:flex;align-items:center;gap:12px;padding:12px 22px;
+    border-bottom:1px solid #23283326;
+  }
+  .prospect-row:last-child{border-bottom:0}
+  .prospect-info{flex:1;min-width:0}
+  .prospect-info h4{margin:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prospect-info p{margin:2px 0 0;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--txt-dim)}
+  .remove-btn{
+    flex-shrink:0;width:32px;height:32px;border-radius:8px;
+    background:#1F2530;border:1px solid var(--line-strong);color:var(--txt-mute);
+    display:flex;align-items:center;justify-content:center;transition:all .15s
+  }
+  .remove-btn:hover{background:#7F1D1D;color:#FECACA;border-color:#7F1D1D}
+  .remove-btn svg{width:14px;height:14px}
+  .modal-empty{padding:60px 20px;text-align:center;color:var(--txt-mute)}
+  .modal-empty h4{font-family:'Fraunces',serif;color:var(--txt-dim);margin:0 0 6px;font-size:20px}
+  .modal-actions{
+    padding:16px 22px;border-top:1px solid var(--line-strong);
+    display:flex;gap:8px;background:#0E1117;flex-wrap:wrap;
+  }
+
+  /* TOAST */
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translate(-50%, 60px);
+    background:#161920;border:1px solid var(--line-strong);
+    padding:12px 18px;border-radius:12px;font-size:13px;font-weight:600;
+    z-index:300;box-shadow:0 14px 40px -10px #000;
+    display:flex;align-items:center;gap:8px;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s;
+    opacity:0;pointer-events:none;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  .toast.success{border-color:#22C55E55;color:#86EFAC}
+  .toast.error{border-color:#EF444455;color:#FCA5A5}
+  .toast svg{width:16px;height:16px}
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:#2A3140;border-radius:4px}
+  ::-webkit-scrollbar-thumb:hover{background:#3A4150}
+
+  /* MOBILE TWEAKS */
+  @media (max-width:520px){
+    .top-inner{padding:12px 14px}
+    .brand-text{display:none}
+    main{padding:14px 14px 80px}
+    .hero{padding:18px 18px}
+    .hero h1{font-size:26px}
+    .pill{padding:8px 12px;font-size:12px}
+    .card{padding:16px}
+    .data-row .lbl{width:62px;font-size:10px}
+    .data-row{font-size:12.5px}
+    .drawer-head h2{font-size:19px}
+    .drawer-body{padding:16px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="5"/>
+          <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+          <line x1="12" y1="3" x2="12" y2="6"/>
+          <line x1="12" y1="18" x2="12" y2="21"/>
+          <line x1="3" y1="12" x2="6" y2="12"/>
+          <line x1="18" y1="12" x2="21" y2="12"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">Radar Empresarial</div>
+        <div class="brand-sub">Inteligência de Prospecção</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="pill primary" id="prospectBtn" type="button" aria-label="Abrir lista de prospecção">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Prospecção</span>
+        <span class="badge" id="prospectCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Mapeie capital. <em>Antecipe oportunidades.</em></h1>
+    <p class="lead">Inteligência de prospecção B2B para assessores de investimentos: empresas com faturamento acima de R$ 1 milhão, dores setoriais mapeadas e gatilhos prontos para abordagem.</p>
+
+    <div class="filters">
+      <div class="field">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <label for="qInput">Buscar</label>
+        <input id="qInput" type="text" placeholder="Cidade, empresa ou CNPJ" autocomplete="off" inputmode="search" />
+      </div>
+      <div class="field">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <label for="cidadeSel">Cidade</label>
+        <select id="cidadeSel">
+          <option value="">Todas as cidades</option>
+        </select>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="field">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <label for="setorSel">Setor</label>
+        <select id="setorSel">
+          <option value="">Todos os setores</option>
+        </select>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="field">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <label for="fatSel">Faturamento</label>
+        <select id="fatSel">
+          <option value="">Qualquer faixa</option>
+          <option value="1-5">R$ 1M – 5M</option>
+          <option value="5-20">R$ 5M – 20M</option>
+          <option value="20-100">R$ 20M – 100M</option>
+          <option value="100+">R$ 100M+</option>
+        </select>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="results-count"><strong id="countNum">0</strong> empresa<span id="countS">s</span> encontrada<span id="countS2">s</span></div>
+    <div class="sort-group" role="tablist" aria-label="Ordenação">
+      <button class="sort-btn active" data-sort="fit" type="button">Maior fit</button>
+      <button class="sort-btn" data-sort="rev" type="button">Maior receita</button>
+      <button class="sort-btn" data-sort="emp" type="button">Mais funcionários</button>
+      <button class="sort-btn" data-sort="name" type="button">A–Z</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- DRAWER (análise de dores) -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div style="min-width:0">
+      <h2 id="drawerName"></h2>
+      <div class="razao" id="drawerRazao"></div>
+    </div>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-actions">
+    <button class="btn btn-secondary" id="drawerCallBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+      Ligar
+    </button>
+    <button class="btn btn-primary" id="drawerAddBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Adicionar à prospecção
+    </button>
+  </div>
+</aside>
+
+<!-- MODAL Prospecção -->
+<div class="modal-backdrop" id="prospectModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="prospectTitle">
+    <div class="modal-head">
+      <h2 id="prospectTitle">Lista de Prospecção</h2>
+      <button class="drawer-close" id="prospectClose" type="button" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="prospectBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="clearListBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/></svg>
+        Limpar
+      </button>
+      <button class="btn btn-primary" id="exportWaBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exportar p/ WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ============ DADOS DE SETORES (DORES) ============ */
+const SETORES = {
+  "Varejo": {
+    cor:"#F59E0B",
+    pains: [
+      { t: "Fluxo de caixa sazonal", d: "Vendas concentradas em datas-chave (Natal, Black Friday, dia das mães) deixam meses fracos com caixa apertado e necessidade de capital de giro caro." },
+      { t: "Capital parado em estoque", d: "Margem mordida pelo capital empatado em produtos que giram devagar — dinheiro que poderia render no mercado financeiro fica imóvel na prateleira." },
+      { t: "Margem comprimida por preço", d: "Concorrência com marketplaces e atacarejos pressiona ticket e margem. Sobra de caixa em meses bons raramente é alocada de forma estratégica." }
+    ],
+    trigger: "Como você protege o caixa nos meses fracos? Quanto do seu capital de giro está parado em conta corrente sem render nada?",
+    product: { name: "CDB Liquidez Diária + Capital de Giro Investido", desc: "Reserva tática de 90 a 180 dias em CDB com liquidez D+0/D+1, mais alocação estruturada para sobras de caixa entre temporadas." }
+  },
+  "Construção Civil": {
+    cor:"#EAB308",
+    pains: [
+      { t: "Descasamento de prazo", d: "Recebíveis longos (medições, repasses) versus folha e fornecedores semanais. Janela de 60 a 120 dias vira oportunidade de aplicação se bem estruturada." },
+      { t: "Garantias financeiras caras", d: "Caução, performance bond e seguro garantia consomem capital. Alternativas via fundos garantidores e LCI lastreada podem reduzir custo financeiro." },
+      { t: "Capital preso em obra entregue", d: "Após habite-se, sobra capital em conta corrente aguardando próximo lançamento — meses sem rentabilidade em cenário de Selic alta." }
+    ],
+    trigger: "Obra entregue, capital preso em conta. Já pensou em render isso a 100% do CDI até o próximo lançamento?",
+    product: { name: "LCI + Previdência Empresarial PJ", desc: "Letra de Crédito Imobiliário isenta de IR para reservas de médio prazo, somada a previdência PGBL como instrumento fiscal e sucessório dos sócios." }
+  },
+  "Saúde": {
+    cor:"#22C55E",
+    pains: [
+      { t: "Inadimplência e glosa de convênios", d: "30 a 90 dias de espera para receber dos planos, com glosas que mordem de 5 a 12% do faturamento bruto. Recebível parado é capital que não gira." },
+      { t: "Equipamentos de alto valor", d: "Tomógrafos, ressonância, sala cirúrgica — investimentos de R$ 500k a R$ 5M financiados a juros bancários enquanto reserva técnica fica em conta corrente." },
+      { t: "Sucessão e proteção patrimonial", d: "Sócios médicos respondendo com patrimônio pessoal por riscos clínicos. Falta separação entre PJ e PF e estrutura sucessória formal." }
+    ],
+    trigger: "Seu recebível de convênio rende alguma coisa enquanto espera os 60 dias? E você, sócio, está protegido patrimonialmente?",
+    product: { name: "Antecipação de Recebíveis + Previdência Sucessória", desc: "FIDC ou desconto de recebíveis de convênio com taxas competitivas, combinado a previdência VGBL/PGBL com beneficiários para blindagem sucessória." }
+  },
+  "Tecnologia": {
+    cor:"#3B82F6",
+    pains: [
+      { t: "Runway curto e queima de caixa", d: "Empresas de tech operam com 12 a 24 meses de runway. Reserva mal alocada significa diluição desnecessária na próxima rodada de captação." },
+      { t: "Sócios sem proteção patrimonial", d: "Founders concentram 90% do patrimônio na empresa. Em caso de pivot ou liquidação, perdem tudo — não há separação PJ/PF." },
+      { t: "Stock options e tributação", d: "Estruturas de remuneração em equity sem planejamento tributário geram passivo fiscal não mapeado para sócios e colaboradores chave." }
+    ],
+    trigger: "Você tem proteção patrimonial separada da empresa? Quanto do seu runway está em conta sem render?",
+    product: { name: "Carteira diversificada + Previdência VGBL", desc: "Reserva estratégica em renda fixa pós-fixada para alongar runway sem risco, somada a previdência VGBL para blindagem patrimonial dos sócios." }
+  },
+  "Indústria": {
+    cor:"#EF4444",
+    pains: [
+      { t: "Exposição cambial não protegida", d: "Insumos importados e vendas em dólar criam volatilidade no resultado. Sem hedge estruturado, oscilação cambial vira prejuízo recorrente." },
+      { t: "Estoques grandes e capital de giro", d: "Indústria pesada exige estoque de matéria-prima de 60 a 120 dias. Com Selic a 10%+, capital parado custa caro — cada R$ 1M imóvel deixa de render R$ 100k/ano." },
+      { t: "Custo de energia e insumos", d: "Tarifa industrial elevada e ICMS pressionam margem. Reserva técnica para choques de custo precisa estar bem alocada e com liquidez planejada." }
+    ],
+    trigger: "Com a Selic acima de 10%, seu capital de giro parado está custando o equivalente a um turno inteiro de produção por ano. Quanto está em conta hoje?",
+    product: { name: "CDB pós-fixado + Hedge cambial estruturado", desc: "CDB pós-fixado a 105–115% do CDI para giro, mais NDF ou opções para hedge de exposição cambial sem custo de carrego excessivo." }
+  },
+  "Agro": {
+    cor:"#84CC16",
+    pains: [
+      { t: "Sazonalidade de safra", d: "Receita concentrada em 2-3 meses do ano contra custos distribuídos. Capital de plantio e custeio precisa estar disponível com previsibilidade." },
+      { t: "Volatilidade de commodities", d: "Preço da saca exposto a câmbio, clima e mercado externo. Sem hedge via Bolsa, margem opera em montanha-russa." },
+      { t: "Sucessão familiar complexa", d: "Patrimônio em terras, máquinas e gado normalmente em PF do produtor. Falta estrutura de holding e planejamento sucessório formal." }
+    ],
+    trigger: "Receita de safra entra concentrada. Como você aloca esse capital até a próxima janela de custeio? Está rendendo ou parado?",
+    product: { name: "LCA + Holding Patrimonial Rural", desc: "Letra de Crédito do Agronegócio isenta de IR para reserva de safra, com estruturação de holding rural para proteção patrimonial e planejamento sucessório." }
+  },
+  "Serviços": {
+    cor:"#A855F7",
+    pains: [
+      { t: "Receita recorrente concentrada em poucos clientes", d: "Top 5 clientes representam 60% do faturamento — risco de concentração que afeta valuation e crédito bancário, com reserva técnica raramente otimizada." },
+      { t: "Folha pesada e encargos", d: "Margem operacional reduzida por carga tributária e folha. Sobras de caixa em conta corrente aguardando 13º e férias em vez de render." },
+      { t: "Falta de planejamento tributário", d: "Lucro real ou presumido escolhido sem revisão anual. Distribuição de lucros e pró-labore desbalanceados, custando IR desnecessário ao sócio." }
+    ],
+    trigger: "Sua reserva de 13º e férias está rendendo o quê hoje? E a distribuição de lucros, está otimizada para você como sócio?",
+    product: { name: "CDB Liquidez Programada + Previdência Sócio", desc: "CDB com liquidez casada com calendário de folha e tributos, mais previdência PGBL para reduzir IR do sócio em até R$ 12k/ano." }
+  }
+};
+
+/* ============ DATASET DE EMPRESAS (Baixada Santista) ============ */
+const EMPRESAS = [
+  // SANTOS
+  { nome:"Costa Brava Mercado", razao:"Costa Brava Comércio de Alimentos LTDA", cnpj:"12.345.678/0001-90", tel:"(13) 3221-4087", end:"Av. Conselheiro Nébias, 412 - Boqueirão, Santos/SP", cidade:"Santos", uf:"SP", setor:"Varejo", subsetor:"Supermercado", fat:"5-20", emp:78, fund:1998 },
+  { nome:"Náutica Marina Santos", razao:"Náutica Santos Embarcações e Serviços LTDA", cnpj:"23.456.789/0001-12", tel:"(13) 3261-9924", end:"Av. Bartolomeu de Gusmão, 1820 - Embaré, Santos/SP", cidade:"Santos", uf:"SP", setor:"Serviços", subsetor:"Náutico", fat:"5-20", emp:42, fund:2005 },
+  { nome:"Porto Logística Santos", razao:"Porto Santos Logística e Operações Portuárias S/A", cnpj:"34.567.890/0001-23", tel:"(13) 3211-7700", end:"Av. Eng. Augusto Barata, 350 - Macuco, Santos/SP", cidade:"Santos", uf:"SP", setor:"Indústria", subsetor:"Logística Portuária", fat:"100+", emp:340, fund:1987 },
+  { nome:"Hospital Vida Plena", razao:"Vida Plena Serviços Médicos S/A", cnpj:"45.678.901/0001-34", tel:"(13) 3289-5500", end:"R. Dr. Cóccaro, 211 - Aparecida, Santos/SP", cidade:"Santos", uf:"SP", setor:"Saúde", subsetor:"Hospital", fat:"100+", emp:520, fund:1976 },
+  { nome:"Litoral Tech Solutions", razao:"Litoral Tecnologia da Informação LTDA", cnpj:"56.789.012/0001-45", tel:"(13) 3225-1144", end:"Av. Ana Costa, 458, sala 1102 - Gonzaga, Santos/SP", cidade:"Santos", uf:"SP", setor:"Tecnologia", subsetor:"Software B2B", fat:"5-20", emp:54, fund:2017 },
+  { nome:"Construtora Maré Alta", razao:"Maré Alta Construções e Incorporações LTDA", cnpj:"67.890.123/0001-56", tel:"(13) 3273-8866", end:"Av. Almirante Cochrane, 285 - Aparecida, Santos/SP", cidade:"Santos", uf:"SP", setor:"Construção Civil", subsetor:"Incorporadora", fat:"20-100", emp:128, fund:2003 },
+  { nome:"Café Doca Premium", razao:"Doca Premium Indústria de Café LTDA", cnpj:"78.901.234/0001-67", tel:"(13) 3232-4411", end:"R. Xavier da Silveira, 90 - Centro, Santos/SP", cidade:"Santos", uf:"SP", setor:"Indústria", subsetor:"Alimentícia", fat:"20-100", emp:165, fund:1962 },
+  { nome:"Clínica Olhar Santos", razao:"Olhar Clínica Oftalmológica S/S", cnpj:"89.012.345/0001-78", tel:"(13) 3284-2030", end:"Av. Washington Luís, 110 - Boqueirão, Santos/SP", cidade:"Santos", uf:"SP", setor:"Saúde", subsetor:"Oftalmologia", fat:"5-20", emp:38, fund:1995 },
+  { nome:"Atlântico Construtora", razao:"Atlântico Construtora e Engenharia LTDA", cnpj:"90.123.456/0001-89", tel:"(13) 3251-9090", end:"R. Campos Sales, 720 - Vila Mathias, Santos/SP", cidade:"Santos", uf:"SP", setor:"Construção Civil", subsetor:"Obras públicas", fat:"100+", emp:410, fund:1981 },
+  { nome:"Farma Costa Verde", razao:"Costa Verde Distribuidora Farmacêutica LTDA", cnpj:"01.234.567/0001-90", tel:"(13) 3219-7755", end:"Av. Pres. Wilson, 320 - José Menino, Santos/SP", cidade:"Santos", uf:"SP", setor:"Varejo", subsetor:"Farma", fat:"20-100", emp:96, fund:1989 },
+  { nome:"Sereno Restaurantes", razao:"Sereno Gastronomia LTDA", cnpj:"11.222.333/0001-44", tel:"(13) 3284-7711", end:"Av. Vicente de Carvalho, 88 - Boqueirão, Santos/SP", cidade:"Santos", uf:"SP", setor:"Serviços", subsetor:"Alimentação", fat:"1-5", emp:32, fund:2014 },
+  { nome:"Estúdio Garoupa", razao:"Garoupa Audiovisual e Marketing LTDA", cnpj:"22.333.444/0001-55", tel:"(13) 3221-3030", end:"R. Tiradentes, 145 - Boqueirão, Santos/SP", cidade:"Santos", uf:"SP", setor:"Serviços", subsetor:"Marketing", fat:"1-5", emp:18, fund:2019 },
+
+  // GUARUJÁ
+  { nome:"Pesqueira Enseada", razao:"Pesqueira Enseada Indústria e Comércio LTDA", cnpj:"02.345.678/0001-01", tel:"(13) 3354-2280", end:"Av. Marjory Prado, 980 - Pitangueiras, Guarujá/SP", cidade:"Guarujá", uf:"SP", setor:"Indústria", subsetor:"Pesca", fat:"5-20", emp:88, fund:1991 },
+  { nome:"Resort Solar Guarujá", razao:"Solar Hotelaria e Empreendimentos S/A", cnpj:"03.456.789/0001-12", tel:"(13) 3387-6600", end:"Av. Miguel Estefno, 1010 - Enseada, Guarujá/SP", cidade:"Guarujá", uf:"SP", setor:"Serviços", subsetor:"Hotelaria", fat:"20-100", emp:184, fund:1985 },
+  { nome:"Construtora Litorânea", razao:"Litorânea Empreendimentos Imobiliários LTDA", cnpj:"04.567.890/0001-23", tel:"(13) 3358-4422", end:"Av. Dom Pedro I, 320 - Centro, Guarujá/SP", cidade:"Guarujá", uf:"SP", setor:"Construção Civil", subsetor:"Imobiliária", fat:"20-100", emp:74, fund:2008 },
+  { nome:"Diagnose Imagem", razao:"Diagnose Centro de Imagem LTDA", cnpj:"05.678.901/0001-34", tel:"(13) 3382-1010", end:"Av. Puglisi, 506 - Pitangueiras, Guarujá/SP", cidade:"Guarujá", uf:"SP", setor:"Saúde", subsetor:"Diagnóstico", fat:"5-20", emp:46, fund:2001 },
+  { nome:"Mar Azul Mercados", razao:"Mar Azul Comércio Varejista de Alimentos LTDA", cnpj:"06.789.012/0001-45", tel:"(13) 3351-8800", end:"Av. Ademar de Barros, 280 - Vila Maia, Guarujá/SP", cidade:"Guarujá", uf:"SP", setor:"Varejo", subsetor:"Supermercado", fat:"20-100", emp:142, fund:1994 },
+  { nome:"Surf Brasil Indústria", razao:"Surf Brasil Pranchas e Acessórios LTDA", cnpj:"07.890.123/0001-56", tel:"(13) 3353-7766", end:"R. Antônio Leite Bueno, 45 - Vila Áurea, Guarujá/SP", cidade:"Guarujá", uf:"SP", setor:"Indústria", subsetor:"Esportiva", fat:"5-20", emp:52, fund:2007 },
+  { nome:"AppMar Software", razao:"AppMar Sistemas de Logística LTDA", cnpj:"08.901.234/0001-67", tel:"(13) 3389-2200", end:"Av. Leomil, 670, sala 401 - Pitangueiras, Guarujá/SP", cidade:"Guarujá", uf:"SP", setor:"Tecnologia", subsetor:"SaaS Logística", fat:"1-5", emp:22, fund:2020 },
+
+  // SÃO VICENTE
+  { nome:"Mercantil Itararé", razao:"Itararé Comércio e Distribuição LTDA", cnpj:"09.012.345/0001-78", tel:"(13) 3468-3344", end:"Av. Antônio Emmerich, 1240 - Itararé, São Vicente/SP", cidade:"São Vicente", uf:"SP", setor:"Varejo", subsetor:"Atacarejo", fat:"20-100", emp:118, fund:1988 },
+  { nome:"Construtora Vicentina", razao:"Vicentina Engenharia e Construção LTDA", cnpj:"10.123.456/0001-89", tel:"(13) 3469-9911", end:"R. Frei Gaspar, 420 - Centro, São Vicente/SP", cidade:"São Vicente", uf:"SP", setor:"Construção Civil", subsetor:"Residencial", fat:"5-20", emp:64, fund:2002 },
+  { nome:"Clínica Cárdio Vicente", razao:"Cárdio Vicente Cardiologia S/S", cnpj:"21.234.567/0001-90", tel:"(13) 3463-5577", end:"Av. Capitão Mor Aguiar, 305 - Centro, São Vicente/SP", cidade:"São Vicente", uf:"SP", setor:"Saúde", subsetor:"Cardiologia", fat:"5-20", emp:40, fund:2000 },
+  { nome:"AgroVicente Distribuidora", razao:"AgroVicente Insumos Agrícolas LTDA", cnpj:"32.345.678/0001-01", tel:"(13) 3477-2233", end:"Rod. Padre Manoel da Nóbrega, km 295 - Área Rural, São Vicente/SP", cidade:"São Vicente", uf:"SP", setor:"Agro", subsetor:"Insumos", fat:"5-20", emp:36, fund:2010 },
+  { nome:"Padaria Catiapoã", razao:"Catiapoã Panificadora e Confeitaria LTDA", cnpj:"43.456.789/0001-12", tel:"(13) 3469-1818", end:"Av. Capitão Mor Aguiar, 880 - Catiapoã, São Vicente/SP", cidade:"São Vicente", uf:"SP", setor:"Varejo", subsetor:"Panificação", fat:"1-5", emp:28, fund:1996 },
+  { nome:"DigitalCoast Marketing", razao:"DigitalCoast Agência de Marketing Digital LTDA", cnpj:"54.567.890/0001-23", tel:"(13) 3461-7070", end:"R. Martim Afonso, 210 - Centro, São Vicente/SP", cidade:"São Vicente", uf:"SP", setor:"Tecnologia", subsetor:"Marketing Digital", fat:"1-5", emp:24, fund:2018 },
+
+  // CUBATÃO
+  { nome:"Petroquímica Serra do Mar", razao:"Serra do Mar Petroquímica S/A", cnpj:"65.678.901/0001-34", tel:"(13) 3361-4400", end:"Rod. Cônego Domênico Rangoni, km 271 - Vila Nova, Cubatão/SP", cidade:"Cubatão", uf:"SP", setor:"Indústria", subsetor:"Petroquímica", fat:"100+", emp:680, fund:1972 },
+  { nome:"MetalCub Caldeiraria", razao:"MetalCub Caldeiraria e Montagens LTDA", cnpj:"76.789.012/0001-45", tel:"(13) 3363-9090", end:"Av. Nove de Abril, 2150 - Vila Couto, Cubatão/SP", cidade:"Cubatão", uf:"SP", setor:"Indústria", subsetor:"Metalurgia", fat:"20-100", emp:230, fund:1989 },
+  { nome:"Ambiental Santista", razao:"Ambiental Santista Tratamento de Resíduos S/A", cnpj:"87.890.123/0001-56", tel:"(13) 3367-3322", end:"Rod. Cônego Domênico Rangoni, km 269 - Cota 200, Cubatão/SP", cidade:"Cubatão", uf:"SP", setor:"Serviços", subsetor:"Tratamento Ambiental", fat:"20-100", emp:156, fund:1998 },
+  { nome:"Construtora Reduto", razao:"Reduto Engenharia Industrial LTDA", cnpj:"98.901.234/0001-67", tel:"(13) 3361-8181", end:"R. Armando Cunha, 88 - Centro, Cubatão/SP", cidade:"Cubatão", uf:"SP", setor:"Construção Civil", subsetor:"Industrial", fat:"20-100", emp:98, fund:1992 },
+  { nome:"Mercado Vila Nova", razao:"Vila Nova Comércio de Alimentos LTDA", cnpj:"19.012.345/0001-78", tel:"(13) 3362-1010", end:"Av. Martins Fontes, 612 - Vila Nova, Cubatão/SP", cidade:"Cubatão", uf:"SP", setor:"Varejo", subsetor:"Supermercado", fat:"5-20", emp:62, fund:2004 },
+
+  // PRAIA GRANDE
+  { nome:"Litoral Sul Construções", razao:"Litoral Sul Construções e Incorporações S/A", cnpj:"20.123.456/0001-89", tel:"(13) 3473-5050", end:"Av. Pres. Castelo Branco, 4500 - Boqueirão, Praia Grande/SP", cidade:"Praia Grande", uf:"SP", setor:"Construção Civil", subsetor:"Incorporadora", fat:"100+", emp:280, fund:1995 },
+  { nome:"Hipermercado Boqueirão", razao:"Boqueirão Comercial de Alimentos LTDA", cnpj:"31.234.567/0001-01", tel:"(13) 3471-7700", end:"Av. Marechal Mallet, 700 - Boqueirão, Praia Grande/SP", cidade:"Praia Grande", uf:"SP", setor:"Varejo", subsetor:"Hipermercado", fat:"100+", emp:310, fund:1990 },
+  { nome:"Clínica Bem Viver PG", razao:"Bem Viver Clínica Médica e Dentária LTDA", cnpj:"42.345.678/0001-12", tel:"(13) 3496-4040", end:"Av. Pres. Costa e Silva, 220 - Boqueirão, Praia Grande/SP", cidade:"Praia Grande", uf:"SP", setor:"Saúde", subsetor:"Clínica multi", fat:"5-20", emp:48, fund:2009 },
+  { nome:"AutoCenter Praia Grande", razao:"AutoCenter PG Comércio e Serviços Automotivos LTDA", cnpj:"53.456.789/0001-23", tel:"(13) 3473-2828", end:"Av. Ayrton Senna da Silva, 1900 - Caiçara, Praia Grande/SP", cidade:"Praia Grande", uf:"SP", setor:"Varejo", subsetor:"Automotivo", fat:"5-20", emp:54, fund:2006 },
+  { nome:"BeachTech Sistemas", razao:"BeachTech Desenvolvimento de Software LTDA", cnpj:"64.567.890/0001-34", tel:"(13) 3491-9090", end:"Av. Pres. Castelo Branco, 8200, sala 805 - Vila Tupi, Praia Grande/SP", cidade:"Praia Grande", uf:"SP", setor:"Tecnologia", subsetor:"Software", fat:"1-5", emp:20, fund:2021 },
+
+  // BERTIOGA
+  { nome:"Marina Riviera Bertioga", razao:"Riviera Marina e Iate Clube LTDA", cnpj:"75.678.901/0001-45", tel:"(13) 3317-4040", end:"Av. Anchieta, 12000 - Riviera de São Lourenço, Bertioga/SP", cidade:"Bertioga", uf:"SP", setor:"Serviços", subsetor:"Náutico", fat:"20-100", emp:88, fund:1993 },
+  { nome:"Construtora Vista Mar", razao:"Vista Mar Empreendimentos Imobiliários S/A", cnpj:"86.789.012/0001-56", tel:"(13) 3317-7878", end:"Av. Tomé de Souza, 540 - Centro, Bertioga/SP", cidade:"Bertioga", uf:"SP", setor:"Construção Civil", subsetor:"Alto padrão", fat:"100+", emp:215, fund:1999 },
+  { nome:"Sítio Ribeirão Agro", razao:"Ribeirão Bertioga Agropecuária LTDA", cnpj:"97.890.123/0001-67", tel:"(13) 3319-2020", end:"Estrada do Guaratuba, km 12 - Boracéia, Bertioga/SP", cidade:"Bertioga", uf:"SP", setor:"Agro", subsetor:"Pecuária / Banana", fat:"5-20", emp:42, fund:1986 },
+  { nome:"Mercado Bertioga Centro", razao:"Bertioga Centro Comércio de Alimentos LTDA", cnpj:"08.901.234/0002-78", tel:"(13) 3317-1212", end:"Av. Anchieta, 880 - Centro, Bertioga/SP", cidade:"Bertioga", uf:"SP", setor:"Varejo", subsetor:"Supermercado", fat:"5-20", emp:58, fund:2003 },
+  { nome:"Pousada Sol Nascente", razao:"Sol Nascente Hotelaria e Turismo LTDA", cnpj:"19.012.345/0002-89", tel:"(13) 3317-9595", end:"Av. Anchieta, 16500 - Riviera, Bertioga/SP", cidade:"Bertioga", uf:"SP", setor:"Serviços", subsetor:"Hotelaria boutique", fat:"1-5", emp:26, fund:2012 }
+];
+
+/* ============ HELPERS ============ */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+
+function fatLabel(code){
+  return ({ "1-5":"R$ 1M – 5M", "5-20":"R$ 5M – 20M", "20-100":"R$ 20M – 100M", "100+":"R$ 100M+" })[code] || code;
+}
+function fatMid(code){
+  return ({ "1-5":3, "5-20":12.5, "20-100":60, "100+":200 })[code] || 0;
+}
+function calcFit(e){
+  // Score 0-100: receita (40%) + funcionários (25%) + maturidade (20%) + setor com produto premium (15%)
+  let s = 0;
+  s += Math.min(40, fatMid(e.fat)*0.5 + 8);              // até 40
+  s += Math.min(25, e.emp*0.08);                          // até 25
+  const idade = (new Date().getFullYear() - e.fund);
+  s += Math.min(20, idade*0.6);                           // até 20
+  const premium = ["Saúde","Indústria","Construção Civil","Tecnologia"].includes(e.setor) ? 15 : 9;
+  s += premium;
+  return Math.max(20, Math.min(98, Math.round(s)));
+}
+function fitClass(score){ return score>=75 ? "" : score>=55 ? "med" : "low"; }
+function fmtBRL(n){ return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}); }
+
+async function copyText(text, btn){
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+    }
+    if(btn){
+      btn.classList.add("copied");
+      const original = btn.innerHTML;
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      setTimeout(()=>{ btn.classList.remove("copied"); btn.innerHTML = original; }, 1400);
+    }
+    toast("Copiado: " + (text.length>40 ? text.slice(0,38)+"…" : text), "success");
+  }catch(err){
+    toast("Falha ao copiar", "error");
+  }
+}
+
+function toast(msg, type){
+  const t = $("#toast");
+  t.className = "toast show " + (type||"");
+  const icon = type==="success"
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+    : type==="error"
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+    : '';
+  t.innerHTML = icon + "<span>"+ msg +"</span>";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=> t.classList.remove("show"), 2200);
+}
+
+/* ============ STATE ============ */
+let state = {
+  q:"", cidade:"", setor:"", fat:"", sort:"fit"
+};
+let prospect = [];
+try{
+  const raw = localStorage.getItem("radar_prospect_v1");
+  if(raw) prospect = JSON.parse(raw) || [];
+}catch(e){ prospect = []; }
+function saveProspect(){
+  try{ localStorage.setItem("radar_prospect_v1", JSON.stringify(prospect)); }catch(e){}
+  renderProspectCount();
+}
+
+/* ============ FILTROS / RENDER ============ */
+function populateFilters(){
+  const cidades = Array.from(new Set(EMPRESAS.map(e=>e.cidade))).sort();
+  const setores = Object.keys(SETORES);
+  const cSel = $("#cidadeSel"), sSel = $("#setorSel");
+  cidades.forEach(c=>{
+    const o = document.createElement("option"); o.value=c; o.textContent = c+"/SP"; cSel.appendChild(o);
+  });
+  setores.forEach(s=>{
+    const o = document.createElement("option"); o.value=s; o.textContent=s; sSel.appendChild(o);
+  });
+}
+
+function applyFilters(){
+  const q = state.q.trim().toLowerCase();
+  let list = EMPRESAS.filter(e=>{
+    if(state.cidade && e.cidade !== state.cidade) return false;
+    if(state.setor && e.setor !== state.setor) return false;
+    if(state.fat && e.fat !== state.fat) return false;
+    if(q){
+      const blob = (e.nome+" "+e.razao+" "+e.cnpj+" "+e.cidade+" "+e.end+" "+e.setor+" "+e.subsetor).toLowerCase();
+      if(!blob.includes(q)) return false;
+    }
+    return true;
+  });
+  list.sort((a,b)=>{
+    if(state.sort==="fit") return calcFit(b) - calcFit(a);
+    if(state.sort==="rev") return fatMid(b.fat) - fatMid(a.fat);
+    if(state.sort==="emp") return b.emp - a.emp;
+    if(state.sort==="name") return a.nome.localeCompare(b.nome,"pt-BR");
+    return 0;
+  });
+  return list;
+}
+
+function cardHTML(e){
+  const fit = calcFit(e);
+  const cls = fitClass(fit);
+  const inProspect = prospect.some(p=>p.cnpj===e.cnpj);
+  return `
+    <article class="card" data-cnpj="${e.cnpj}">
+      <div class="card-header">
+        <div style="min-width:0">
+          <h3>${e.nome}</h3>
+          <div class="razao">${e.razao}</div>
+        </div>
+        <span class="sector-tag">${e.setor}</span>
+      </div>
+
+      <div class="data-row">
+        <span class="lbl">CNPJ</span>
+        <span class="val">${e.cnpj}</span>
+        <button class="copy-btn" data-copy="${e.cnpj}" title="Copiar CNPJ" aria-label="Copiar CNPJ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+      <div class="data-row">
+        <span class="lbl">Telefone</span>
+        <span class="val">${e.tel}</span>
+        <button class="copy-btn" data-copy="${e.tel}" title="Copiar telefone" aria-label="Copiar telefone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+      <div class="data-row">
+        <span class="lbl">Endereço</span>
+        <span class="val" title="${e.end}">${e.end}</span>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-cell">
+          <div class="meta-lbl">Faturamento</div>
+          <div class="meta-val">${fatLabel(e.fat)}</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-lbl">Funcionários</div>
+          <div class="meta-val">${e.emp}</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-lbl">Subsetor</div>
+          <div class="meta-val" style="font-family:'Inter',sans-serif;font-size:12.5px">${e.subsetor}</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-lbl">Fundação</div>
+          <div class="meta-val">${e.fund}</div>
+        </div>
+      </div>
+
+      <div class="fit-wrap">
+        <div class="fit-head">
+          <span class="fit-label">Fit para Carteira</span>
+          <span class="fit-score">${fit}/100</span>
+        </div>
+        <div class="fit-bar"><div class="fit-fill ${cls}" style="width:${fit}%"></div></div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-secondary" data-act="analyze" data-cnpj="${e.cnpj}" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Analisar dores
+        </button>
+        <button class="btn btn-primary ${inProspect?'added':''}" data-act="add" data-cnpj="${e.cnpj}" type="button">
+          ${inProspect
+            ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Na lista'
+            : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Prospectar'}
+        </button>
+      </div>
+    </article>
+  `;
+}
+
+function renderGrid(){
+  const grid = $("#grid");
+  const list = applyFilters();
+  $("#countNum").textContent = list.length;
+  $("#countS").textContent = list.length===1 ? "" : "s";
+  $("#countS2").textContent = list.length===1 ? "" : "s";
+
+  if(list.length===0){
+    grid.innerHTML = `
+      <div class="empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <h4>Nenhuma empresa encontrada</h4>
+        <p>Tente ajustar os filtros ou limpar a busca.</p>
+      </div>`;
+    return;
+  }
+  grid.innerHTML = list.map(cardHTML).join("");
+}
+
+function renderProspectCount(){
+  $("#prospectCount").textContent = prospect.length;
+}
+
+/* ============ DRAWER (Análise de dores) ============ */
+function openDrawer(cnpj){
+  const e = EMPRESAS.find(x=>x.cnpj===cnpj);
+  if(!e) return;
+  const s = SETORES[e.setor];
+  $("#drawerName").textContent = e.nome;
+  $("#drawerRazao").textContent = e.razao;
+
+  const inProspect = prospect.some(p=>p.cnpj===e.cnpj);
+  const addBtn = $("#drawerAddBtn");
+  addBtn.dataset.cnpj = e.cnpj;
+  if(inProspect){
+    addBtn.classList.add("added");
+    addBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Já está na lista';
+  } else {
+    addBtn.classList.remove("added");
+    addBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Adicionar à prospecção';
+  }
+  $("#drawerCallBtn").dataset.tel = e.tel;
+
+  const html = `
+    <div class="section-title">Resumo</div>
+    <div class="meta-grid" style="margin:0">
+      <div class="meta-cell"><div class="meta-lbl">Setor</div><div class="meta-val" style="font-family:'Inter',sans-serif">${e.setor} · ${e.subsetor}</div></div>
+      <div class="meta-cell"><div class="meta-lbl">Localização</div><div class="meta-val" style="font-family:'Inter',sans-serif;font-size:12.5px">${e.cidade}/${e.uf}</div></div>
+      <div class="meta-cell"><div class="meta-lbl">Receita</div><div class="meta-val">${fatLabel(e.fat)}</div></div>
+      <div class="meta-cell"><div class="meta-lbl">Porte</div><div class="meta-val">${e.emp} func.</div></div>
+    </div>
+
+    <div class="section-title">As 3 principais dores do setor</div>
+    ${s.pains.map((p,i)=>`
+      <div class="pain-card">
+        <div class="pain-title"><span class="num">${i+1}</span>${p.t}</div>
+        <p class="pain-desc">${p.d}</p>
+      </div>
+    `).join("")}
+
+    <div class="section-title">Gatilho de abordagem</div>
+    <div class="trigger-box"><p>“${s.trigger}”</p></div>
+
+    <div class="section-title">Produto financeiro indicado</div>
+    <div class="product-card">
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+      </div>
+      <div>
+        <p class="product-name">${s.product.name}</p>
+        <p class="product-sub">${s.product.desc}</p>
+      </div>
+    </div>
+  `;
+  $("#drawerBody").innerHTML = html;
+
+  $("#drawer").classList.add("open");
+  $("#drawer").setAttribute("aria-hidden","false");
+  $("#drawerBackdrop").classList.add("open");
+}
+function closeDrawer(){
+  $("#drawer").classList.remove("open");
+  $("#drawer").setAttribute("aria-hidden","true");
+  $("#drawerBackdrop").classList.remove("open");
+}
+
+/* ============ PROSPECÇÃO ============ */
+function addProspect(cnpj){
+  const e = EMPRESAS.find(x=>x.cnpj===cnpj);
+  if(!e) return;
+  if(prospect.some(p=>p.cnpj===cnpj)){
+    toast(e.nome+" já está na lista", "error");
+    return;
+  }
+  prospect.push({
+    cnpj:e.cnpj, nome:e.nome, razao:e.razao, tel:e.tel, setor:e.setor,
+    cidade:e.cidade, uf:e.uf, fat:e.fat
+  });
+  saveProspect();
+  toast("Adicionado: "+e.nome, "success");
+  renderGrid(); // atualiza estado dos botões
+}
+function removeProspect(cnpj){
+  prospect = prospect.filter(p=>p.cnpj!==cnpj);
+  saveProspect();
+  renderProspectModal();
+  renderGrid();
+}
+function clearProspect(){
+  if(prospect.length===0) return;
+  if(!confirm("Limpar toda a lista de prospecção?")) return;
+  prospect = [];
+  saveProspect();
+  renderProspectModal();
+  renderGrid();
+  toast("Lista limpa","success");
+}
+
+function renderProspectModal(){
+  const body = $("#prospectBody");
+  if(prospect.length===0){
+    body.innerHTML = `
+      <div class="modal-empty">
+        <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:#2A3140;margin-bottom:10px"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <h4>Sua lista está vazia</h4>
+        <p style="margin:0;font-size:13px">Use o botão “Prospectar” nos cards para adicionar empresas.</p>
+      </div>`;
+    return;
+  }
+  body.innerHTML = prospect.map(p=>`
+    <div class="prospect-row" data-cnpj="${p.cnpj}">
+      <div class="prospect-info">
+        <h4>${p.nome}</h4>
+        <p>${p.cnpj} · ${p.tel}</p>
+      </div>
+      <button class="remove-btn" data-act="rm" data-cnpj="${p.cnpj}" type="button" aria-label="Remover">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>`).join("");
+}
+function openProspect(){
+  renderProspectModal();
+  $("#prospectModal").classList.add("open");
+}
+function closeProspect(){
+  $("#prospectModal").classList.remove("open");
+}
+
+function buildWhatsAppText(){
+  if(prospect.length===0) return "";
+  const lines = [];
+  lines.push("*Lista de Prospecção — Radar Empresarial*");
+  lines.push("_"+new Date().toLocaleDateString("pt-BR")+"_");
+  lines.push("");
+  prospect.forEach((p,i)=>{
+    const s = SETORES[p.setor];
+    const dor = s ? s.pains[0].t : "";
+    const gat = s ? s.trigger : "";
+    lines.push(`*${i+1}. ${p.nome}*`);
+    lines.push(`📞 ${p.tel}`);
+    lines.push(`📍 ${p.cidade}/${p.uf} · ${p.setor}`);
+    if(dor) lines.push(`🎯 Dor principal: ${dor}`);
+    if(gat) lines.push(`💬 Gatilho: "${gat}"`);
+    lines.push("");
+  });
+  lines.push("— Gerado pelo Radar Empresarial");
+  return lines.join("\n");
+}
+
+async function exportWhatsApp(){
+  if(prospect.length===0){
+    toast("Lista vazia — adicione empresas primeiro", "error");
+    return;
+  }
+  const text = buildWhatsAppText();
+  // 1) tenta copiar
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      toast("Lista copiada — abrindo WhatsApp…", "success");
+    }
+  }catch(e){}
+  // 2) abre WhatsApp Web/App com texto pré-preenchido
+  const url = "https://wa.me/?text=" + encodeURIComponent(text);
+  window.open(url, "_blank", "noopener");
+}
+
+/* ============ EVENTOS ============ */
+function setupEvents(){
+  // filtros
+  $("#qInput").addEventListener("input", e=>{ state.q = e.target.value; renderGrid(); });
+  $("#cidadeSel").addEventListener("change", e=>{ state.cidade = e.target.value; renderGrid(); });
+  $("#setorSel").addEventListener("change", e=>{ state.setor = e.target.value; renderGrid(); });
+  $("#fatSel").addEventListener("change", e=>{ state.fat = e.target.value; renderGrid(); });
+
+  // sort
+  $$(".sort-btn").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      $$(".sort-btn").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+      state.sort = b.dataset.sort;
+      renderGrid();
+    });
+  });
+
+  // delegação no grid
+  $("#grid").addEventListener("click", e=>{
+    const copy = e.target.closest(".copy-btn");
+    if(copy){ copyText(copy.dataset.copy, copy); return; }
+    const btn = e.target.closest("[data-act]");
+    if(!btn) return;
+    const cnpj = btn.dataset.cnpj;
+    if(btn.dataset.act==="analyze") openDrawer(cnpj);
+    else if(btn.dataset.act==="add") addProspect(cnpj);
+  });
+
+  // drawer
+  $("#drawerClose").addEventListener("click", closeDrawer);
+  $("#drawerBackdrop").addEventListener("click", closeDrawer);
+  $("#drawerAddBtn").addEventListener("click", e=>{
+    const cnpj = e.currentTarget.dataset.cnpj;
+    if(!cnpj) return;
+    if(prospect.some(p=>p.cnpj===cnpj)){ toast("Já está na lista","error"); return; }
+    addProspect(cnpj);
+    openDrawer(cnpj); // refresh estado do botão
+  });
+  $("#drawerCallBtn").addEventListener("click", e=>{
+    const tel = e.currentTarget.dataset.tel;
+    if(!tel) return;
+    const digits = tel.replace(/\D/g,"");
+    window.location.href = "tel:+55" + digits;
+  });
+
+  // prospect modal
+  $("#prospectBtn").addEventListener("click", openProspect);
+  $("#prospectClose").addEventListener("click", closeProspect);
+  $("#prospectModal").addEventListener("click", e=>{
+    if(e.target.id === "prospectModal") closeProspect();
+    const rm = e.target.closest('[data-act="rm"]');
+    if(rm){ removeProspect(rm.dataset.cnpj); }
+  });
+  $("#clearListBtn").addEventListener("click", clearProspect);
+  $("#exportWaBtn").addEventListener("click", exportWhatsApp);
+
+  // ESC fecha
+  document.addEventListener("keydown", e=>{
+    if(e.key==="Escape"){
+      if($("#drawer").classList.contains("open")) closeDrawer();
+      else if($("#prospectModal").classList.contains("open")) closeProspect();
+    }
+  });
+}
+
+/* ============ INIT ============ */
+function init(){
+  populateFilters();
+  renderProspectCount();
+  setupEvents();
+  renderGrid();
+}
+init();
+</script>
+</body>
+</html>
