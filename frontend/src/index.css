@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", serif;
+
+  --color-primary:      #fdfbf7;
+  --color-accent-slate: #1a0f0a;
+  --color-gold:         #d4af37;
+  --color-coffee:       #2c1810;
+  --color-cream:        #fdfbf7;
+  --color-success:      #10b981;
+  --color-border-main:  #3d2b1f;
+  --color-text-muted:   #a08c7d;
+  --color-bg-light:     #0d0806;
+  --color-card-bg:      #1a120e;
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    @apply font-sans bg-bg-light text-primary antialiased;
+    background-image:
+      radial-gradient(circle at 50% 10%, #2c1810 0%, transparent 60%),
+      radial-gradient(circle at 0% 0%, #1a0f0a 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-gold/50 outline-offset-2;
+  }
+}
+
+/* ── Reusable Components ─────────────────────────────────────────────────── */
+
+.advisor-pill {
+  @apply bg-gold/5 px-4 py-1.5 rounded-full text-[12px] font-bold border border-gold/10 text-gold shadow-sm backdrop-blur-md;
+}
+
+.input-field {
+  @apply border border-border-main/50 py-3 px-4 rounded-xl text-sm bg-black/40 text-white outline-none
+         focus:ring-2 focus:ring-gold/20 focus:border-gold transition-all backdrop-blur-sm;
+}
+
+.btn-search {
+  @apply bg-gold text-slate-950 border-none py-3 px-4 rounded-xl font-black cursor-pointer
+         hover:bg-gold/80 transition-all active:scale-[0.98] shadow-lg shadow-gold/10
+         uppercase tracking-widest text-[11px] disabled:opacity-60 disabled:cursor-not-allowed;
+}
+
+.revenue-tag {
+  @apply bg-gold/10 text-gold border border-gold/20 px-3 py-1.5 rounded-lg font-black text-sm;
+}
+
+.service-tag {
+  @apply bg-coffee/40 border border-gold/10 px-3 py-2 rounded-lg text-xs font-bold
+         text-cream/70 hover:bg-coffee/60 transition-all hover:border-gold/30;
+}
+
+.glass-panel {
+  @apply bg-black/40 backdrop-blur-2xl border border-white/5 shadow-2xl;
+}
+
+.analysis-card {
+  @apply p-8 rounded-3xl border border-border-main/30 h-full bg-card-bg/80 backdrop-blur-xl shadow-2xl;
+}
+
+/* ── Search Mode Tabs ─────────────────────────────────────────────────────── */
+
+.search-tab-active {
+  @apply bg-gold text-slate-950 shadow-lg shadow-gold/20;
+}
+
+.search-tab-inactive {
+  @apply text-gold/50 hover:text-gold hover:bg-gold/5;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.2) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar        { width: 5px; height: 5px; }
+.custom-scrollbar::-webkit-scrollbar-track  { background: rgba(0,0,0,0.1); border-radius: 9999px; }
+.custom-scrollbar::-webkit-scrollbar-thumb  { @apply bg-gold/20 rounded-full border border-gold/5; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { @apply bg-gold/40; }
+
+/* ── Sector Badges ─────────────────────────────────────────────────────────── */
+
+.sector-badge {
+  @apply inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border;
+}
+
+/* ── Score Ring Animation ──────────────────────────────────────────────────── */
+
+@keyframes score-in {
+  from { stroke-dashoffset: 238.76; }
+}
+
+.score-ring-circle {
+  animation: score-in 1.2s ease-out forwards;
+}
+
+/* ── Financial Health Badges ──────────────────────────────────────────────── */
+
+.health-excellent { @apply text-emerald-400 bg-emerald-500/10 border-emerald-500/20; }
+.health-good      { @apply text-blue-400    bg-blue-500/10    border-blue-500/20; }
+.health-moderate  { @apply text-amber-400   bg-amber-500/10   border-amber-500/20; }
+.health-at-risk   { @apply text-red-400     bg-red-500/10     border-red-500/20; }
+
+/* ── Pulse dot ─────────────────────────────────────────────────────────────── */
+
+.status-dot {
+  @apply w-2 h-2 rounded-full animate-pulse;
+}
+
+/* ── Card hover glow ───────────────────────────────────────────────────────── */
+
+.card-gold-glow:hover {
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.3), 0 8px 32px rgba(212, 175, 55, 0.05);
+}
+
+/* ── Gradient Borders ──────────────────────────────────────────────────────── */
+
+.gradient-border {
+  position: relative;
+  border-radius: inherit;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(212,175,55,0.4), transparent, rgba(212,175,55,0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ── Shimmer loading ───────────────────────────────────────────────────────── */
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.07) 50%, rgba(255,255,255,0.03) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── Typography utilities ──────────────────────────────────────────────────── */
+
+.tracking-ultra { letter-spacing: 0.4em; }
+.text-xxs       { font-size: 0.625rem; line-height: 1rem; }
