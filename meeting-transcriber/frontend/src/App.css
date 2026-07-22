@@ -1,0 +1,150 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0f1115;
+  color: #e8e8ea;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.header h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: #9a9ba3;
+  margin-top: 0;
+  font-size: 0.9rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+}
+
+select {
+  background: #1c1f26;
+  color: #e8e8ea;
+  border: 1px solid #33363f;
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+}
+
+.btn {
+  background: #1c1f26;
+  color: #e8e8ea;
+  border: 1px solid #33363f;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #3b6df0;
+  border-color: #3b6df0;
+}
+
+.btn-danger {
+  background: #e0473f;
+  border-color: #e0473f;
+}
+
+.timer {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.1rem;
+  color: #9a9ba3;
+}
+
+.banner {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.banner-error {
+  background: rgba(224, 71, 63, 0.15);
+  border: 1px solid rgba(224, 71, 63, 0.4);
+}
+
+.banner-warning {
+  background: rgba(230, 180, 40, 0.15);
+  border: 1px solid rgba(230, 180, 40, 0.4);
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 720px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: #171a21;
+  border: 1px solid #262933;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  min-height: 300px;
+}
+
+.panel h2 {
+  font-size: 1rem;
+  margin-top: 0;
+  color: #c7c8cf;
+}
+
+.empty {
+  color: #6c6d75;
+  font-size: 0.9rem;
+}
+
+.transcript {
+  max-height: 60vh;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+
+.segment {
+  margin: 0 0 0.6rem;
+}
+
+.segment-pending {
+  color: #6c6d75;
+}
+
+.segment-error {
+  color: #e0473f;
+  font-size: 0.85rem;
+}
+
+.summary p {
+  line-height: 1.5;
+}
